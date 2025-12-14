@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detector - Symptom-Based Disease Identification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+            color: #856404;
+        }
+
+        .disclaimer h3 {
+            margin-bottom: 10px;
+            color: #dc3545;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .symptom-input-section {
+            margin-bottom: 30px;
+        }
+
+        .symptom-input-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .symptoms-list {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .symptoms-list h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .symptom-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .symptom-tag .remove-btn {
+            margin-left: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .result-card.high-match {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .result-card.medium-match {
+            border-color: #ffc107;
+            background: #fffbf0;
+        }
+
+        .result-card.low-match {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .disease-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .match-percentage {
+            font-size: 1.8em;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .match-high {
+            background: #dc3545;
+            color: white;
+        }
+
+        .match-medium {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .match-low {
+            background: #28a745;
+            color: white;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .severity-mild {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .severity-moderate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .severity-severe {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .description {
+            margin: 15px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .matched-symptoms {
+            margin: 15px 0;
+        }
+
+        .matched-symptoms h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .matched-symptoms ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .matched-symptoms li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .matched-symptoms li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .recommendations {
+            margin-top: 15px;
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .recommendations h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .recommendations ol {
+            padding-left: 20px;
+        }
+
+        .recommendations li {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .result-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .match-percentage {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Disease Detector System</h1>
+            <p>Symptom-Based Disease Identification Tool</p>
+        </div>
+
+        <div class="disclaimer">
+            <h3>⚠️ Medical Disclaimer</h3>
+            <p>
+                This tool provides preliminary information based on symptoms and is NOT a substitute 
+                for professional medical advice, diagnosis, or treatment. Always seek the advice of 
+                your physician or other qualified health provider with any questions you may have 
+                regarding a medical condition.
+            </p>
+        </div>
+
+        <div class="content">
+            <div class="symptom-input-section">
+                <h2>Enter Your Symptoms</h2>
+                <div class="input-group">
+                    <input type="text" id="symptomInput" placeholder="Enter a symptom (e.g., fever, cough, headache)" />
+                    <button class="btn btn-primary" onclick="addSymptom()">Add Symptom</button>
+                </div>
+                
+                <div class="symptoms-list" id="symptomsList" style="display: none;">
+                    <h3>Your Symptoms:</h3>
+                    <div id="symptomsContainer"></div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="detectDisease()" id="detectBtn" disabled>
+                        🔍 Detect Disease
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearSymptoms()">Clear All</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Detection Results</h2>
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Disease Detector System | For Educational Purposes Only</p>
+        </div>
+    </div>
+
+    <script>
+        let symptoms = [];
+
+        // Add symptom on Enter key
+        document.getElementById('symptomInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addSymptom();
+            }
+        });
+
+        function addSymptom() {
+            const input = document.getElementById('symptomInput');
+            const symptom = input.value.trim();
+
+            if (symptom && !symptoms.includes(symptom.toLowerCase())) {
+                symptoms.push(symptom.toLowerCase());
+                updateSymptomsList();
+                input.value = '';
+                document.getElementById('detectBtn').disabled = false;
+            }
+        }
+
+        function removeSymptom(symptom) {
+            symptoms = symptoms.filter(s => s !== symptom);
+            updateSymptomsList();
+            if (symptoms.length === 0) {
+                document.getElementById('detectBtn').disabled = true;
+            }
+        }
+
+        function updateSymptomsList() {
+            const container = document.getElementById('symptomsContainer');
+            const listDiv = document.getElementById('symptomsList');
+
+            if (symptoms.length === 0) {
+                listDiv.style.display = 'none';
+                return;
+            }
+
+            listDiv.style.display = 'block';
+            container.innerHTML = symptoms.map(symptom => 
+                `<span class="symptom-tag">
+                    ${symptom}
+                    <span class="remove-btn" onclick="removeSymptom('${symptom}')">×</span>
+                </span>`
+            ).join('');
+        }
+
+        function clearSymptoms() {
+            symptoms = [];
+            updateSymptomsList();
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('detectBtn').disabled = true;
+        }
+
+        async function detectDisease() {
+            if (symptoms.length === 0) return;
+
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            // Show loading
+            resultsSection.style.display = 'block';
+            resultsContainer.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analyzing symptoms...</p></div>';
+
+            try {
+                const response = await fetch('/api/detect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        symptoms: symptoms,
+                        top_n: 5
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.results.length > 0) {
+                    displayResults(data.results);
+                } else {
+                    resultsContainer.innerHTML = `
+                        <div class="no-results">
+                            <h3>No Matching Diseases Found</h3>
+                            <p>We couldn't find any diseases matching your symptoms in our database.</p>
+                            <p>Please consult a healthcare professional for proper diagnosis.</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <h3>Error</h3>
+                        <p>An error occurred while detecting diseases. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayResults(results) {
+            const container = document.getElementById('resultsContainer');
+            
+            container.innerHTML = results.map(result => {
+                const matchClass = result.match_percentage >= 50 ? 'high-match' : 
+                                  result.match_percentage >= 30 ? 'medium-match' : 'low-match';
+                
+                const matchBadge = result.match_percentage >= 50 ? 'match-high' : 
+                                  result.match_percentage >= 30 ? 'match-medium' : 'match-low';
+                
+                const severityClass = result.severity.includes('severe') ? 'severity-severe' :
+                                     result.severity.includes('moderate') ? 'severity-moderate' : 'severity-mild';
+
+                return `
+                    <div class="result-card ${matchClass}">
+                        <div class="result-header">
+                            <div>
+                                <div class="disease-name">${result.disease}</div>
+                                <span class="severity-badge ${severityClass}">${result.severity}</span>
+                            </div>
+                            <div class="match-percentage ${matchBadge}">${result.match_percentage}%</div>
+                        </div>
+                        
+                        <div class="description">${result.description}</div>
+                        
+                        <div class="matched-symptoms">
+                            <h4>Matched Symptoms (${result.matched_symptoms.length}):</h4>
+                            <ul>
+                                ${result.matched_symptoms.map(symptom => `<li>${symptom}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h4>💡 Recommendations:</h4>
+                            <ol>
+                                ${result.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                            </ol>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
