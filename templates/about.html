@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Disease Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 40px;
+            line-height: 1.8;
+        }
+
+        .content h2 {
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .content ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content li {
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>About Disease Detector</h1>
+        </div>
+
+        <div class="content">
+            <h2>What is Disease Detector?</h2>
+            <p>
+                Disease Detector is an educational tool that helps identify potential diseases based on 
+                symptoms provided by users. Using a comprehensive database of diseases and their associated 
+                symptoms, the system analyzes user input and suggests possible conditions along with 
+                recommendations.
+            </p>
+
+            <h2>How It Works</h2>
+            <p>The system operates using a symptom-matching algorithm:</p>
+            <ul>
+                <li>Users enter their symptoms through the web interface or command-line tool</li>
+                <li>The system compares symptoms against a database of 20+ common diseases</li>
+                <li>Match percentages are calculated based on symptom overlap</li>
+                <li>Results are ranked by match percentage</li>
+                <li>Each result includes disease description, severity, and recommendations</li>
+            </ul>
+
+            <h2>Features</h2>
+            <ul>
+                <li><strong>Comprehensive Database:</strong> 20+ diseases with detailed symptom profiles</li>
+                <li><strong>Multiple Interfaces:</strong> Web UI and command-line interface</li>
+                <li><strong>Smart Matching:</strong> Fuzzy matching for symptom variations</li>
+                <li><strong>Severity Indicators:</strong> Mild, moderate, and severe classifications</li>
+                <li><strong>Recommendations:</strong> Actionable advice for each detected condition</li>
+                <li><strong>User-Friendly:</strong> Clean, intuitive interface design</li>
+            </ul>
+
+            <h2>Important Disclaimer</h2>
+            <p>
+                <strong>This tool is for educational and informational purposes only.</strong> It is NOT 
+                intended to replace professional medical advice, diagnosis, or treatment. The system 
+                provides preliminary information that should be used as a starting point for discussion 
+                with healthcare professionals.
+            </p>
+            <p>
+                Always seek the advice of your physician or other qualified health provider with any 
+                questions you may have regarding a medical condition. Never disregard professional 
+                medical advice or delay seeking it because of information provided by this tool.
+            </p>
+
+            <h2>Technology Stack</h2>
+            <ul>
+                <li><strong>Backend:</strong> Python 3, Flask</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3, Vanilla JavaScript</li>
+                <li><strong>Design:</strong> Responsive, mobile-friendly interface</li>
+            </ul>
+
+            <a href="/" class="btn">← Back to Disease Detector</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Disease Detector System | For Educational Purposes Only</p>
+        </div>
+    </div>
+</body>
+</html>
