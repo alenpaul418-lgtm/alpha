@@ -361,12 +361,14 @@ def system_status() -> str:
 # Cross-platform app aliases. Maps user-friendly name -> per-platform command.
 APP_ALIASES: dict[str, dict[str, list[str]]] = {
     "chrome": {
-        "Windows": ["start", "", "chrome"],
+        # `start` is a cmd.exe builtin, so it must be invoked via cmd /c
+        # when Popen is run with shell=False.
+        "Windows": ["cmd", "/c", "start", "", "chrome"],
         "Darwin": ["open", "-a", "Google Chrome"],
         "Linux": ["google-chrome"],
     },
     "firefox": {
-        "Windows": ["start", "", "firefox"],
+        "Windows": ["cmd", "/c", "start", "", "firefox"],
         "Darwin": ["open", "-a", "Firefox"],
         "Linux": ["firefox"],
     },
